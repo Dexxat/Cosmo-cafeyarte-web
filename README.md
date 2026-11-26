@@ -12,7 +12,7 @@ npm run build        # build de producción en dist/cosmo-web/browser
 npm run e2e          # compila y corre los tests end-to-end
 ```
 
-La primera vez que corras los tests: `npx playwright install chromium`
+La primera vez que corran los tests: `npx playwright install chromium`
 (o usá tu Chrome instalado: `PW_CHANNEL=chrome npm run e2e`).
 
 ## Estructura
@@ -69,24 +69,4 @@ e2e/                       Tests end-to-end (Playwright) y un servidor estático
 | WhatsApp, redes, horarios de la marquesina | `src/app/core/cosmo.config.ts` |
 | Colores de marca | variables de `:root` en `src/styles.css` |
 
-## Publicar en GitHub Pages
 
-1. Subí el proyecto a un repositorio de GitHub (rama `main`).
-2. En el repo: **Settings › Pages › Source: GitHub Actions**.
-3. Cada push a `main` corre `.github/workflows/deploy.yml`: instala, compila, corre los tests y publica.
-   Si un test falla, no se publica.
-
-El build usa `baseHref: "./"`, así que funciona tanto en `usuario.github.io/repo/` como en un dominio propio.
-
-### Dominio propio
-
-1. En **Settings › Pages › Custom domain** escribí el dominio (por ejemplo `cosmocafe.com.ar`) y activá **Enforce HTTPS**.
-2. En el panel del proveedor del dominio cargá:
-   - Dominio raíz: registros `A` a `185.199.108.153`, `185.199.109.153`, `185.199.110.153` y `185.199.111.153`.
-   - `www`: registro `CNAME` a `<usuario>.github.io`.
-3. El certificado HTTPS lo emite GitHub solo; puede tardar hasta un día.
-
-## Pendientes
-
-- `public/google-g.svg`: logo de Google para la sección de reseñas (si no está, se oculta solo).
-- Link oficial para dejar reseña (`g.page/r/…/review`) en `cosmo.config.ts`.
