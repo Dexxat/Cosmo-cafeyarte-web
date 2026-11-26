@@ -1,0 +1,4 @@
+{
+  // Extensiones recomendadas: soporte de plantillas Angular y tests de Playwright
+  "recommendations": ["angular.ng-template", "ms-playwright.playwright"]
+}

@@ -1,0 +1,28 @@
+<section class="sec v" id="arte">
+  <div class="wrap mw">
+    <div class="ev-head">
+      <div>
+        <span class="ev-k">Reservá tu lugar</span>
+        <h2>Arte y eventos</h2>
+        <p class="ev-lede">Desde karaokes a talleres de poesía, un Cosmo lleno de experiencias.<br>Elegí entre los eventos disponibles y consultanos por días y horarios.</p>
+      </div>
+      <img class="ev-logo" src="logo-crema.svg" alt="Cosmo café y arte">
+    </div>
+    <div class="evs">
+      @for (e of eventos; track e.titulo) {
+        <article class="ev">
+          <div class="ev-ph" appDestello><img [src]="e.foto" alt="" loading="lazy"></div>
+          <div class="ev-b">
+            <span class="ev-tag">{{ e.etiqueta }}</span>
+            <h3>{{ e.titulo }}</h3>
+            <p>{{ e.descripcion }}</p>
+            <ul>
+              @for (d of e.detalles; track d) { <li>{{ d }}</li> }
+            </ul>
+            <a class="ev-go" [href]="consulta(e)" target="_blank" rel="noopener"><cosmo-icon name="whatsapp" />Consultar por WhatsApp</a>
+          </div>
+        </article>
+      }
+    </div>
+  </div>
+</section>

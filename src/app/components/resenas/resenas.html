@@ -1,0 +1,32 @@
+<section class="sec rev" id="resenas" aria-label="Reseñas en Google">
+  <div class="wrap mw">
+    <h2>Lo que dicen de Cosmo</h2>
+    <div class="rv">
+      <ul class="rv-n" #lista role="tablist" aria-label="Reseñas">
+        @for (r of resenas; track r.nombre; let i = $index) {
+          <li>
+            <button type="button" role="tab" [attr.aria-selected]="activa() === i" (click)="elegir(i)">
+              <b>{{ r.nombre }}</b>
+              <span class="stars" [attr.aria-label]="r.estrellas + ' de 5 estrellas'">{{ estrellas(r.estrellas) }}</span>
+            </button>
+          </li>
+        }
+      </ul>
+      <div class="rv-v" [class.ok]="videoOk()">
+        @if (!videoError()) {
+          <video src="gatito.mp4" poster="gatito.jpg" autoplay muted loop playsinline preload="auto" aria-hidden="true"
+                 [muted]="true" (loadeddata)="videoOk.set(true)" (error)="videoError.set(true)"></video>
+        }
+        <div class="rv-ph" aria-hidden="true">video del gatito</div>
+      </div>
+      <blockquote class="rv-q" [class.fade]="fundido()" aria-live="polite">{{ texto() }}</blockquote>
+    </div>
+    <div class="rv-foot">
+      <p class="rv-src">
+        @if (mostrarG()) { <img class="rv-g" src="google-g.svg" alt="Google" (error)="mostrarG.set(false)"> }
+        ★ {{ resumen.promedio }} en Google · {{ resumen.cantidad }} opiniones
+      </p>
+      <a class="rv-go" [href]="dejarResena" target="_blank" rel="noopener"><cosmo-icon name="estrella-linea" />Dejanos tu reseña</a>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,80 @@
+<button type="button" class="fab" #fab [hidden]="!cart.cantidad()" (click)="cart.abierto.set(true)">
+  <span>Mi pedido</span><b>{{ cart.cantidad() }}</b><span>{{ cart.total() | precio }}</span>
+</button>
+
+<!-- Opciones del producto -->
+<div class="ov" #optOv [hidden]="!cart.eligiendo()" (click)="clickFondo($event, 'opt')">
+  @if (cart.eligiendo(); as p) {
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="optT">
+      <button type="button" class="x" data-close aria-label="Cerrar">×</button>
+      <h3 id="optT">{{ p.nombre }}</h3>
+      <p class="op">{{ p.precio | precio }}{{ p.descripcion ? ' · ' + p.descripcion : '' }}</p>
+      <div>
+        @for (k of p.opciones; track k) {
+          <fieldset class="og">
+            <legend>{{ grupos[k].n }} @if (!grupos[k].req) { <span class="op">(opcional)</span> }</legend>
+            @for (o of grupos[k].o; track o[0]; let i = $index) {
+              <label class="rd">
+                <input type="radio" [name]="'g-' + k" [checked]="(elegidas()[k] ?? 0) === i" (change)="elegir(k, i)"> {{ o[0] }}
+                @if (o[1]) { <small>+{{ o[1] | precio }}</small> }
+              </label>
+            }
+          </fieldset>
+        }
+      </div>
+      <div class="qty">
+        <button type="button" aria-label="Uno menos" (click)="cambiarCantidad(-1)">−</button>
+        <output>{{ cantidad() }}</output>
+        <button type="button" aria-label="Uno más" (click)="cambiarCantidad(1)">+</button>
+      </div>
+      <button type="button" class="go" (click)="agregarElegido()">Agregar</button>
+    </div>
+  }
+</div>
+
+<!-- Carrito y datos del pedido -->
+<div class="ov" #cartOv [hidden]="!cart.abierto()" (click)="clickFondo($event, 'cart')">
+  <div class="sheet cart" role="dialog" aria-modal="true" aria-labelledby="cartT">
+    <button type="button" class="x" data-close aria-label="Cerrar">×</button>
+    <h3 id="cartT">Tu pedido</h3>
+    <div id="cartL">
+      @for (i of cart.items(); track i.key; let k = $index) {
+        <div class="ci">
+          <b>{{ i.nombre }}</b><span>{{ cart.unit(i) * i.q | precio }}</span>
+          @if (i.ops.length) { <small>{{ opsTexto(i) }}</small> }
+          <div class="cq">
+            <button type="button" aria-label="Uno menos" (click)="cart.cambiar(k, -1)">−</button>
+            <span>{{ i.q }}</span>
+            <button type="button" aria-label="Uno más" (click)="cart.cambiar(k, 1)">+</button>
+          </div>
+        </div>
+      } @empty {
+        <p class="empty">Todavía no agregaste nada.</p>
+      }
+    </div>
+    <div class="tot"><span>Total</span><b id="cartTot">{{ cart.total() | precio }}</b></div>
+    <form novalidate (submit)="$event.preventDefault()">
+      <label for="fNom">Nombre</label>
+      <input id="fNom" autocomplete="name" required [value]="datos().nombre" (input)="set('nombre', valor($event))">
+      <fieldset><legend>Entrega</legend>
+        <label class="rd"><input type="radio" name="ent" [checked]="datos().entrega === 'Retiro en el local'" (change)="set('entrega', 'Retiro en el local')"> Retiro en el local</label>
+        <label class="rd"><input type="radio" name="ent" [checked]="datos().entrega === 'Envío'" (change)="set('entrega', 'Envío')"> Envío a domicilio</label>
+      </fieldset>
+      <div [hidden]="datos().entrega !== 'Envío'">
+        <label for="fDir">Dirección</label>
+        <input id="fDir" autocomplete="street-address" [value]="datos().direccion" (input)="set('direccion', valor($event))">
+      </div>
+      <label for="fHora">¿Para qué hora? <span class="op">(opcional)</span></label>
+      <input id="fHora" placeholder="Lo antes posible" [value]="datos().hora" (input)="set('hora', valor($event))">
+      <fieldset><legend>Pago</legend>
+        <label class="rd"><input type="radio" name="pag" [checked]="datos().pago === 'Efectivo'" (change)="set('pago', 'Efectivo')"> Efectivo</label>
+        <label class="rd"><input type="radio" name="pag" [checked]="datos().pago === 'Transferencia'" (change)="set('pago', 'Transferencia')"> Transferencia</label>
+      </fieldset>
+      <label for="fNota">Comentarios <span class="op">(opcional)</span></label>
+      <textarea id="fNota" rows="2" [value]="datos().nota" (input)="set('nota', valor($event))"></textarea>
+      <p class="err" role="alert">{{ error() }}</p>
+      <a class="go wa" id="sendWa" [href]="link()" target="_blank" rel="noopener" (click)="enviar($event)">Enviar pedido por WhatsApp</a>
+      <button type="button" class="link" (click)="cart.vaciar()">Vaciar pedido</button>
+    </form>
+  </div>
+</div>

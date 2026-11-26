@@ -1,0 +1,269 @@
+/* Estilos globales de Cosmo: tokens de marca, layout y cada sección.
+   Los componentes usan estas clases; los colores están en :root. */
+/* VOICE occasion: la entrada a un café, mágica pero cálida
+   IDEA la leche que cae en la taza abre un universo y de ese remolino sale la marca
+   PICTURE video a pantalla completa scrubbeado una sola vez; después la galaxia queda fija y gira despacio
+   COLOUR azul noche y azul Cosmo, crema para texto, naranja de acento, amarillo en estrellas
+   TYPE Fredoka + Courier Prime
+   LAYOUT header fijo transparente; logo grande junto al título arriba; la taza libre abajo; al salir del hero el logo viaja al header */
+:root{--crema:#FFFAF5;--azul:#0D4495;--noche:#14203F;--violeta:#A465A5;--naranja:#EF9449;--amarillo:#F5B82E;--tinta:#161A1A;--hh:58px;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:var(--hh)}
+html,body{margin:0;background:var(--noche);color:var(--crema);font:16px/1.55 "Courier Prime","Courier New",monospace;overflow-x:clip}
+.track{position:relative;height:340vh}
+.track.auto{height:100vh;height:100svh}
+.hero{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#1c4a8f}
+.hero video,.hero .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero .poster{transition:opacity .4s}
+.ambient{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform-origin:51% 79%;transition:opacity .6s}
+.done .ambient{opacity:1}
+@media(prefers-reduced-motion:no-preference){.done .ambient{animation:orbit 48s ease-in-out infinite}}
+@keyframes orbit{0%,100%{transform:none}50%{transform:scale(1.1) rotate(2.2deg)}}
+.dim{position:absolute;inset:0;pointer-events:none;opacity:0;background:rgba(10,16,38,.68)}
+.scrim{position:absolute;inset:0;pointer-events:none;opacity:0;background:linear-gradient(180deg,rgba(14,22,48,.9) 0%,rgba(14,22,48,.55) 40%,rgba(14,22,48,0) 62%,rgba(14,22,48,0) 82%,rgba(14,22,48,.5) 100%)}
+.born{will-change:transform,opacity;opacity:0}
+/* header fijo: transparente sobre el hero, con fondo y borde cuando se ancla */
+.head{position:fixed;inset:0 0 auto;height:var(--hh);z-index:20;display:flex;align-items:center;gap:8px 14px;padding:0 max(4vw,16px);background:transparent;border-bottom:2px solid transparent;transition:background .35s,border-color .35s,box-shadow .35s}
+.head.solid{background:linear-gradient(180deg,rgba(13,68,149,.9),rgba(13,68,149,.72));-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-color:rgba(239,148,73,.75);box-shadow:0 4px 18px rgba(8,14,34,.22)}
+.slot{width:41px;height:41px;flex:none}
+.social{display:flex;gap:4px}
+.social a{width:36px;height:36px;display:grid;place-items:center;color:var(--crema);border-radius:8px}
+.social a:hover,.social a:focus-visible{background:rgba(255,250,245,.14);outline:none}
+.social svg{width:19px;height:19px}
+.links{display:flex;gap:4px 26px;margin-left:auto}
+.links a{color:var(--crema);text-decoration:none;font:600 15.5px Fredoka,sans-serif;padding:7px 0;border-bottom:2px solid transparent}
+.links a:hover,.links a:focus-visible{border-color:var(--naranja);outline:none}
+/* logo grande: vive fijo y viaja del hero al header */
+.big{position:fixed;left:0;top:0;z-index:21;display:block;transform-origin:50% 50%}
+.big{color:var(--crema)}
+.big svg{display:block;width:100%;height:100%}
+.ui{position:absolute;inset:0;padding:calc(var(--hh) + clamp(12px,4vh,48px)) max(4vw,16px) 26px;pointer-events:none}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:'copy logo';align-items:center;gap:clamp(18px,3vw,48px);min-height:min(68vh,640px)}
+.spot{grid-area:logo;justify-self:center;width:min(42vw,64vh,640px);aspect-ratio:1}
+.copy{grid-area:copy;max-width:38rem}
+h1{font:700 clamp(44px,6.4vw,100px)/.98 Fredoka,system-ui,sans-serif;margin:0;text-wrap:balance;letter-spacing:-.01em}
+.sub{font-size:clamp(18px,1.7vw,24px);line-height:1.4;max-width:30ch;margin:18px 0 0;font-weight:700}
+.star{position:absolute;width:30px;height:30px;pointer-events:none}
+.hint{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);display:grid;justify-items:center;gap:6px;font-weight:700;font-size:15px;transition:opacity .3s;text-align:center;text-shadow:0 1px 8px rgba(0,0,0,.5)}
+.hint i{width:24px;height:38px;border:3px solid var(--crema);border-radius:14px;position:relative}
+.hint i::after{content:"";position:absolute;left:50%;top:6px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:var(--crema);animation:dot 1.6s infinite}
+@keyframes dot{60%{transform:translateY(12px);opacity:0}}
+.load{position:absolute;left:0;top:0;height:3px;background:var(--naranja);width:0;transition:width .2s;z-index:3}
+.tools{position:fixed;right:12px;bottom:12px;z-index:30;display:flex;gap:6px;background:rgba(20,32,63,.85);border-radius:999px;padding:6px;border:2px solid rgba(255,250,245,.3)}
+.tools button{font:700 14px "Courier Prime",monospace;color:var(--crema);background:none;border:0;border-radius:999px;padding:8px 14px;min-height:40px;cursor:pointer}
+.tools button[aria-pressed=true]{background:var(--crema);color:var(--noche)}
+.sec{padding:clamp(48px,7vw,96px) max(5vw,16px)}
+.sec .wrap{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:24px 56px;align-items:start}
+.sec h2{font:700 clamp(34px,4.4vw,52px)/1.02 Fredoka,sans-serif;margin:0;text-transform:uppercase}
+.sec p{max-width:60ch;margin:.5em 0}
+.c{background:var(--crema);color:var(--noche)}.c h2{color:var(--azul)}
+.v{background:var(--violeta);color:var(--crema)}
+.a{background:var(--azul);color:var(--crema)}
+.item{display:flex;align-items:baseline;gap:8px;font-weight:700;font-size:17px;margin:12px 0 2px}
+.item i{flex:1;border-bottom:2px dotted currentColor;opacity:.5;transform:translateY(-4px)}
+.price{background:var(--naranja);color:var(--noche);border-radius:6px;padding:2px 12px;white-space:nowrap}
+.desc{font-size:15px;margin:0 0 8px;opacity:.85}
+.note{font-size:14px;opacity:.75}
+/* marquee: siempre en movimiento, velocidad constante sin importar el largo del texto */
+.marq{background:var(--azul);color:var(--crema);overflow:hidden;border-block:3px solid var(--naranja);padding:clamp(16px,2.4vw,26px) 0}
+.mq-track{display:flex;width:max-content;animation:mq var(--mqdur,40s) linear infinite}
+.mq-track span{display:flex;align-items:center;white-space:nowrap;font:600 clamp(21px,2.7vw,37px)/1 Fredoka,sans-serif;text-transform:uppercase;letter-spacing:.01em}
+.mq-track svg{width:.7em;height:.7em;margin:0 .7em;flex:none;color:var(--naranja)}
+@keyframes mq{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.mq-track{animation-duration:calc(var(--mqdur,40s)*2.5)}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* nosotros: fondo crema agrisado; ventana de fotos con la imagen anclada a la pantalla */
+.nos{background:#E7E3DD;color:var(--noche);position:relative;clip-path:inset(0)}
+.nos>.wrap{position:relative}
+/* la misma foto, atenuada, en toda la sección: el recuadro es la parte nítida */
+.ghost{position:fixed;inset:0;pointer-events:none;opacity:.2;filter:saturate(.7)}
+.nos::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(180deg,rgba(231,227,221,.82) 0%,rgba(231,227,221,.6) 30%,rgba(231,227,221,0) 52%)}
+.nos>.wrap{z-index:1}
+.nos .wrap{grid-template-columns:minmax(0,1fr);justify-items:center;gap:clamp(28px,4vw,48px)}
+.nos h2{color:var(--azul)}
+.nos-copy{text-align:center;max-width:40rem;margin:0 auto;position:sticky;top:calc(var(--hh) + 28px);z-index:2;align-self:start}
+.nos-copy h2,.nos-copy p{transition:color .45s ease,text-shadow .45s ease}
+.nos-copy .over{color:var(--crema);text-shadow:0 1px 14px rgba(10,16,38,.55)}
+.win{z-index:1}
+.win::after{content:"";position:absolute;inset:0;background:rgba(14,22,48,.38);opacity:0;transition:opacity .6s ease;pointer-events:none}
+.win.shade::after{opacity:1}
+.nos-copy p{margin-inline:auto}
+.nos-copy p{font-size:18px;line-height:1.55;margin:0 0 .75em}
+.nos-copy h2{margin-bottom:22px}
+.win{position:relative;width:100%;height:min(86vh,60vw,820px);border-radius:6px;overflow:hidden;clip-path:inset(0 round 6px);background:var(--noche)}
+.win-in{position:fixed;inset:0;pointer-events:none}
+.win-in img,.ghost img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 2.4s ease;transform:scale(1.05)}
+.win-in img.on,.ghost img.on{opacity:1}
+/* menú: azul Cosmo, tarjetas con foto y filas tipo carta impresa */
+.mnu{background:var(--azul);color:var(--crema)}
+.mw{display:block!important}
+.mnu-top{display:flex;align-items:end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.mnu h2{color:var(--crema)}
+.mnu-lede{font-size:17px;opacity:.9;margin:10px 0 22px}
+.btn{font:600 19px Fredoka,sans-serif;padding:10px 4px;min-height:48px;display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:var(--crema);border-bottom:3px solid currentColor;transition:background .2s,color .2s,padding .2s}
+.btn::after{content:"\2197"}
+.btn.acc{color:var(--naranja)}
+.btn:hover,.btn:focus-visible{background:var(--naranja);color:var(--noche);padding-inline:16px;outline:none}
+.chips-cat{position:sticky;top:var(--hh);z-index:5;display:flex;gap:8px;overflow-x:auto;padding:12px 0;margin:0 0 18px;background:var(--azul);scrollbar-width:none}
+.chips-cat::-webkit-scrollbar{display:none}
+.chips-cat button{flex:none;font:600 15px Fredoka,sans-serif;color:var(--crema);background:transparent;border:2px solid rgba(255,250,245,.35);border-radius:6px;padding:8px 14px;min-height:42px;cursor:pointer;transition:background .2s,border-color .2s,color .2s}
+.chips-cat button:hover{border-color:var(--crema)}
+.chips-cat button[aria-pressed=true]{background:var(--crema);color:var(--azul);border-color:var(--crema)}
+.chips-cat button:focus-visible{outline:2px solid var(--naranja);outline-offset:2px}
+.cat{margin:6px 0 40px}
+.cat h3{font:700 clamp(24px,2.6vw,32px)/1.1 Fredoka,sans-serif;text-transform:uppercase;margin:0 0 16px;display:flex;align-items:center;gap:12px}
+.cat h3::after{content:"";flex:1;border-top:2px solid rgba(255,250,245,.25)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:16px;margin-bottom:18px}
+.card{background:rgba(255,250,245,.06);border:1px solid rgba(255,250,245,.16);border-radius:6px;overflow:hidden;display:flex;flex-direction:column}
+.ph{aspect-ratio:4/3;background:#0b3a80 radial-gradient(circle at 30% 30%,rgba(255,250,245,.12),transparent 60%);position:relative;overflow:hidden}
+.ph img{position:relative;z-index:1;width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s ease}
+.card:hover .ph img{transform:scale(1.04)}
+.ph svg{position:absolute;left:50%;top:50%;width:40px;height:40px;margin:-20px;color:rgba(255,250,245,.35)}
+#burst{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:60}
+#burst svg{position:absolute;left:0;top:0;will-change:transform,opacity}
+.cb{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.cb b{font:600 18px/1.2 Fredoka,sans-serif}
+.cb p{margin:0;font-size:14px;opacity:.85}
+.op{font-size:13px;opacity:.7}
+.cf{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto;padding-top:8px}
+.rows{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:4px 40px}
+.row-i{padding:10px 0;border-bottom:1px dashed rgba(255,250,245,.18)}
+.row-i .item{margin:0;color:var(--crema)}
+.row-i p{margin:3px 0 0;font-size:14px;opacity:.8}
+.ped{font:700 14px "Courier Prime",monospace;color:var(--crema);text-decoration:none;border-bottom:2px solid transparent;white-space:nowrap;padding:4px 0}
+.ped:hover,.ped:focus-visible{border-color:var(--naranja);color:var(--naranja);outline:none}
+.mnu .note{opacity:.7}
+/* carrito */
+.add{font:600 15px Fredoka,sans-serif;color:var(--noche);background:var(--crema);border:0;border-radius:6px;padding:8px 14px;min-height:40px;cursor:pointer;white-space:nowrap;transition:background .2s}
+.add:hover,.add:focus-visible{background:var(--naranja);outline:none}
+.row-i .add{padding:6px 12px;min-height:36px;font-size:14px}
+.marq2{background:var(--naranja);color:var(--noche);border-color:var(--azul)}
+.marq2 .mq-track svg{color:var(--azul)}
+.py-sec{background:var(--azul);padding:clamp(36px,6vw,72px) 0}
+.py{position:relative;display:grid;gap:6px;padding:clamp(26px,4vw,44px) clamp(24px,5vw,56px);padding-right:clamp(90px,12vw,140px);border-radius:18px;background:rgba(255,250,245,.07);color:var(--crema);text-decoration:none;transition:background .3s,color .3s}
+.py-k{font:700 14px "Courier Prime",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--naranja);transition:color .3s}
+.py-t{font:600 clamp(28px,4.4vw,54px)/1.05 Fredoka,sans-serif}
+.py-s{font:16px/1.5 "Courier Prime",monospace;opacity:.8}
+.py-go{position:absolute;right:clamp(22px,4vw,48px);top:50%;transform:translateY(-50%);width:clamp(54px,7vw,76px);height:clamp(54px,7vw,76px);border-radius:999px;background:var(--naranja);color:var(--noche);display:grid;place-items:center;transition:transform .3s,background .3s,color .3s}
+.py-go svg{width:44%;height:44%}
+.py:hover,.py:focus-visible{background:var(--naranja);color:var(--noche);outline:none}
+.py:hover .py-k,.py:focus-visible .py-k{color:var(--azul)}
+.py:hover .py-go,.py:focus-visible .py-go{background:var(--noche);color:var(--crema);transform:translateY(-50%) rotate(45deg)}
+.py{background:#A4161A !important;color:var(--crema) !important}
+.py:hover,.py:focus-visible{background:#6B0B0E !important}
+.py .py-k,.py:hover .py-k,.py:focus-visible .py-k{color:rgba(255,250,245,.8)}
+.py .py-go{background:var(--crema);color:#A4161A}
+.py:hover .py-go,.py:focus-visible .py-go{background:var(--crema);color:#6B0B0E}
+.py-logo{height:clamp(34px,4.2vw,52px);width:auto;justify-self:start;margin-bottom:6px}
+.rv-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;margin-top:clamp(20px,3vw,32px)}
+.rv-foot .rv-src{margin:0;display:flex;align-items:center;gap:10px}
+.rv-g{width:22px;height:22px}
+.rv-go{display:inline-flex;align-items:center;gap:10px;font:500 16px Fredoka,sans-serif;color:var(--crema);background:var(--azul);border-radius:999px;padding:11px 20px 11px 16px;min-height:46px;text-decoration:none;transition:background .25s,color .25s,transform .25s}
+.rv-go svg{width:20px;height:20px;color:var(--naranja)}
+.rv-go:hover,.rv-go:focus-visible{background:var(--naranja);color:var(--noche);outline:none}
+.rv-go:hover svg,.rv-go:focus-visible svg{color:var(--noche)}
+.rv-go:active{transform:scale(.97)}
+.rev{background:var(--crema);color:var(--noche)}
+.rev h2{color:var(--azul)}
+.rv{display:grid;grid-template-columns:minmax(180px,1fr) minmax(220px,1.1fr) minmax(220px,1.4fr);gap:clamp(20px,3.5vw,48px);align-items:center;margin-top:clamp(20px,3vw,36px)}
+.rv-n{list-style:none;margin:0;padding:0;display:grid;gap:4px;max-height:min(440px,60vh);overflow-y:auto;scrollbar-width:thin;scroll-behavior:smooth}
+.rv-n button{width:100%;text-align:left;display:grid;gap:2px;background:none;border:0;border-radius:12px;padding:10px 14px;cursor:pointer;color:var(--noche);opacity:.45;transition:opacity .3s,background .3s}
+.rv-n button:hover{opacity:.8}
+.rv-n button[aria-selected=true]{opacity:1;background:rgba(13,68,149,.07)}
+.rv-n button:focus-visible{outline:2px solid var(--azul);outline-offset:2px}
+.rv-n b{font:600 17px Fredoka,sans-serif}
+.stars{color:var(--naranja);letter-spacing:2px;font-size:15px}
+.rv-v{position:relative;aspect-ratio:4/3;background:#13284f;border-radius:22px;overflow:hidden;background:rgba(13,68,149,.08)}
+.rv-v video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.rv-ph{position:absolute;inset:0;display:grid;place-items:center;font:700 14px "Courier Prime",monospace;color:var(--azul);opacity:.5;text-transform:uppercase;letter-spacing:.08em}
+.rv-v.ok .rv-ph{display:none}
+.rv-q{margin:0;font:400 clamp(17px,1.6vw,21px)/1.6 "Courier Prime",monospace;transition:opacity .35s}
+.rv-q.fade{opacity:0}
+.rv-q::before{content:"\201C";display:block;font:600 64px/0.6 Fredoka,sans-serif;color:var(--naranja);margin-bottom:14px}
+.rv-src{margin:clamp(20px,3vw,32px) 0 0;font:700 13px "Courier Prime",monospace;letter-spacing:.06em;text-transform:uppercase;opacity:.55}
+@media(max-width:820px){.rv{grid-template-columns:1fr}.rv-v{max-width:320px;width:100%;justify-self:center;order:-1}.rv-n{grid-auto-flow:column;grid-auto-columns:max-content;overflow-x:auto}}
+.ev-head{display:flex;align-items:center;justify-content:space-between;gap:clamp(20px,4vw,56px)}
+.ev-logo{width:clamp(110px,14vw,190px);height:auto;flex:none;opacity:.95}
+@media(max-width:640px){.ev-head{flex-direction:column-reverse;align-items:flex-start}.ev-logo{width:96px}}
+.ev-k{display:block;font:700 14px "Courier Prime",monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--crema);opacity:.8;margin-bottom:8px}
+.ev-lede{max-width:60ch;margin:0 0 clamp(24px,3.5vw,40px);font-size:17px;opacity:.9}
+.evs{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:clamp(18px,2.5vw,28px)}
+.ev{display:flex;flex-direction:column;background:rgba(255,250,245,.1);border-radius:18px;overflow:hidden}
+@property --ang{syntax:"<angle>";initial-value:0deg;inherits:false}
+.ev{position:relative;isolation:isolate}
+.ev::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:3px;pointer-events:none;z-index:2;
+ background:conic-gradient(from var(--ang),transparent 0deg,transparent 70deg,rgba(242,163,58,.35) 110deg,#F2A33A 300deg,#FFD27A 318deg,transparent 320deg);
+ -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);
+ opacity:0;transition:opacity .35s}
+.ev::before{content:"";position:absolute;inset:0;border-radius:inherit;border:1px solid rgba(242,163,58,0);pointer-events:none;z-index:2;transition:border-color .35s}
+.ev:hover::after,.ev:focus-within::after{opacity:1;animation:snake 3.2s linear infinite}
+.ev:hover::before,.ev:focus-within::before{border-color:rgba(242,163,58,.45)}
+@keyframes snake{to{--ang:360deg}}
+@media(prefers-reduced-motion:reduce){.ev:hover::after,.ev:focus-within::after{animation:none}}
+.ev-ph{aspect-ratio:9/5;overflow:hidden}
+.ev-ph img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s}
+.ev:hover .ev-ph img{transform:scale(1.04)}
+.ev-b{display:flex;flex-direction:column;gap:10px;padding:22px 22px 24px;flex:1}
+.ev-tag{align-self:flex-start;font:700 12px "Courier Prime",monospace;letter-spacing:.08em;text-transform:uppercase;background:var(--crema);color:var(--violeta);border-radius:999px;padding:5px 12px}
+.ev h3{font:600 clamp(22px,2.2vw,27px)/1.1 Fredoka,sans-serif;margin:4px 0 0}
+.ev p{margin:0;font-size:15.5px;line-height:1.5}
+.ev ul{margin:0;padding:0 0 0 18px;font-size:14.5px;line-height:1.5;opacity:.88;display:grid;gap:4px}
+.ev ul li::marker{color:var(--naranja)}
+.ev-go{margin-top:auto;align-self:flex-start;display:inline-flex;align-items:center;gap:10px;font:500 16px Fredoka,sans-serif;color:var(--noche);background:var(--crema);border-radius:999px;padding:11px 20px 11px 16px;min-height:46px;text-decoration:none;transition:background .25s,transform .25s}
+.ev-go svg{width:20px;height:20px;color:var(--violeta)}
+.ev-go:hover,.ev-go:focus-visible{background:var(--naranja);outline:none}
+.ev-go:hover svg,.ev-go:focus-visible svg{color:var(--noche)}
+.ev-go:active{transform:scale(.97)}
+.ev-b ul{margin-bottom:8px}
+.pedir{display:inline-flex;align-items:center;gap:10px;font:500 16px Fredoka,sans-serif;letter-spacing:.01em;color:var(--crema);background:rgba(255,250,245,.08);border:0;border-radius:999px;padding:10px 20px 10px 16px;min-height:46px;cursor:pointer;-webkit-appearance:none;appearance:none;transition:background .25s,color .25s,transform .25s}
+.pedir svg{width:20px;height:20px;flex:none;color:var(--naranja);transition:color .25s}
+.pedir b{background:var(--naranja);color:var(--noche);border-radius:999px;min-width:22px;height:22px;padding:0 6px;display:grid;place-items:center;font:600 12px Fredoka,sans-serif}
+.pedir b[hidden]{display:none}
+.pedir:hover,.pedir:focus-visible{background:var(--naranja);color:var(--noche);outline:none}
+.pedir:hover svg,.pedir:focus-visible svg{color:var(--noche)}
+.pedir:hover b,.pedir:focus-visible b{background:var(--noche);color:var(--crema)}
+.pedir:active{transform:scale(.97)}
+.fab{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:40;display:flex;align-items:center;gap:10px;font:600 17px Fredoka,sans-serif;background:var(--naranja);color:var(--noche);border:0;border-radius:999px;padding:12px 22px;min-height:52px;cursor:pointer;box-shadow:0 8px 24px rgba(8,14,34,.35)}
+.fab b{background:var(--noche);color:var(--crema);border-radius:999px;min-width:28px;height:28px;display:grid;place-items:center;font-size:14px}
+.fab[hidden]{display:none}
+.ov{position:fixed;inset:0;z-index:50;background:rgba(10,16,38,.6);display:grid;place-items:center;padding:16px}
+.ov[hidden]{display:none}
+.sheet{position:relative;background:var(--crema);color:var(--noche);border-radius:10px;width:min(100%,460px);max-height:calc(100svh - 32px);overflow:auto;padding:24px 22px}
+.sheet h3{font:700 24px/1.1 Fredoka,sans-serif;color:var(--azul);margin:0 34px 6px 0}
+.sheet .op{opacity:.75}
+.x{position:absolute;right:10px;top:10px;width:40px;height:40px;border:0;background:none;font-size:28px;line-height:1;color:var(--noche);cursor:pointer}
+.og{border:0;margin:14px 0 0;padding:0}
+.og legend{font:600 16px Fredoka,sans-serif;color:var(--azul);margin-bottom:6px}
+.rd{display:flex;align-items:center;gap:10px;padding:8px 0;font-size:16px;cursor:pointer}
+.rd input{width:20px;height:20px;accent-color:var(--azul)}
+.rd small{margin-left:auto;opacity:.7}
+.qty{display:flex;align-items:center;gap:14px;margin:18px 0}
+.qty button{width:44px;height:44px;border-radius:8px;border:2px solid var(--azul);background:none;color:var(--azul);font-size:22px;cursor:pointer}
+.qty output{font:600 22px Fredoka,sans-serif;min-width:2ch;text-align:center}
+.go{display:flex;justify-content:center;align-items:center;width:100%;font:600 18px Fredoka,sans-serif;background:var(--azul);color:var(--crema);border:0;border-radius:8px;min-height:52px;cursor:pointer;text-decoration:none}
+.go:hover,.go:focus-visible{background:var(--noche);outline:none}
+.wa{background:#1f8a4c;margin-top:14px}
+.wa:hover{background:#176b3b}
+.ci{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:10px 0;border-bottom:1px dashed rgba(20,32,63,.2)}
+.ci b{font:600 16px Fredoka,sans-serif}
+.ci small{grid-column:1;opacity:.7;font-size:13px}
+.ci .cq{grid-column:1/-1;display:flex;align-items:center;gap:8px}
+.ci .cq button{width:32px;height:32px;border-radius:6px;border:1px solid rgba(20,32,63,.35);background:none;cursor:pointer;font-size:16px}
+.tot{display:flex;justify-content:space-between;font:700 20px Fredoka,sans-serif;margin:14px 0 6px}
+#ordF label:not(.rd){display:block;font-weight:700;margin:12px 0 4px}
+#ordF input:not([type=radio]),#ordF textarea{width:100%;font:16px "Courier Prime",monospace;padding:10px 12px;border:2px solid rgba(20,32,63,.3);border-radius:6px;background:#fff;color:var(--noche)}
+#ordF input:focus,#ordF textarea:focus{outline:none;border-color:var(--azul)}
+#ordF fieldset{border:0;padding:0;margin:12px 0 0}
+#ordF legend{font-weight:700}
+.err{color:#b3261e;font-weight:700;min-height:1em;margin:8px 0 0}
+.link{background:none;border:0;color:var(--noche);text-decoration:underline;font:14px "Courier Prime",monospace;margin:12px auto 0;display:block;cursor:pointer;min-height:40px}
+.empty{opacity:.7;padding:12px 0}
+footer{background:var(--noche);padding:28px max(5vw,16px);font-size:14px;opacity:.9}
+@media(max-width:860px){.sec .wrap,.nos .wrap{grid-template-columns:minmax(0,1fr)}.win{height:min(64vw,52vh)}}
+@media(max-width:640px){:root{--hh:52px}.row{grid-template-columns:minmax(0,1fr);grid-template-areas:'logo' 'copy';gap:10px;min-height:0}.spot{width:min(80vw,42vh)}h1{font-size:clamp(36px,10vw,48px)}.sub{font-size:17px}.links{gap:4px 14px}.links a{font-size:14.5px}.social a{width:36px;height:36px}.slot{width:36px;height:36px}.head{gap:6px 8px}}
+@media(max-width:370px){.social{display:none}}
+@media(max-width:640px) and (max-height:760px){.sub{display:none}}
+@media(prefers-reduced-motion:reduce){.hint i::after{animation:none}.head,.ambient{transition:none}}
+
+/* Los componentes no agregan cajas propias: el layout es el de las secciones */
+app-root,app-root>*{display:contents}

@@ -1,0 +1,581 @@
+{
+ "fuente": "https://cosmo.birdapp.com.ar/api/menu",
+ "copiado": "2026-11-25",
+ "categorias": [
+  {
+   "nombre": "Cosmo combos",
+   "productos": [
+    {
+     "nombre": "Macchiato + Avocado tostón",
+     "descripcion": "",
+     "precio": 14000,
+     "imagen": "",
+     "opciones": [
+      "Tamaño",
+      "Leche"
+     ]
+    },
+    {
+     "nombre": "Latte + Cookie clásica",
+     "descripcion": "",
+     "precio": 8500,
+     "imagen": "",
+     "opciones": []
+    },
+    {
+     "nombre": "Latte + Cookie rellena",
+     "descripcion": "",
+     "precio": 9500,
+     "imagen": "",
+     "opciones": []
+    },
+    {
+     "nombre": "Flat white + 2 medialunas",
+     "descripcion": "",
+     "precio": 6500,
+     "imagen": "productos/flat-white-2-medialunas.webp",
+     "opciones": [
+      "Tamaño",
+      "Leche"
+     ]
+    }
+   ]
+  },
+  {
+   "nombre": "Café de especialidad",
+   "productos": [
+    {
+     "nombre": "Espresso",
+     "descripcion": "Café corto, concentrado y muy intenso",
+     "precio": 3000,
+     "imagen": "",
+     "opciones": [
+      "Llevar"
+     ]
+    },
+    {
+     "nombre": "Doppio",
+     "descripcion": "Espresso doble",
+     "precio": 3500,
+     "imagen": "",
+     "opciones": [
+      "Llevar"
+     ]
+    },
+    {
+     "nombre": "Americano",
+     "descripcion": "Espresso doble + Agua",
+     "precio": 4000,
+     "imagen": "",
+     "opciones": [
+      "Tamaño",
+      "Llevar"
+     ]
+    },
+    {
+     "nombre": "Cafe macchiato",
+     "descripcion": "Cortado",
+     "precio": 4500,
+     "imagen": "",
+     "opciones": [
+      "Tamaño",
+      "Leche",
+      "Llevar"
+     ]
+    },
+    {
+     "nombre": "Flat white",
+     "descripcion": "Espresso doble + leche texturizada",
+     "precio": 4500,
+     "imagen": "productos/flat-white.webp",
+     "opciones": [
+      "Tamaño",
+      "Leche",
+      "Llevar"
+     ]
+    },
+    {
+     "nombre": "Capuchino",
+     "descripcion": "Espresso doble + leche + espuma",
+     "precio": 4500,
+     "imagen": "",
+     "opciones": [
+      "Tamaño",
+      "Leche",
+      "Llevar"
+     ]
+    },
+    {
+     "nombre": "Moka",
+     "descripcion": "Chocolate + espresso doble + leche",
+     "precio": 5000,
+     "imagen": "",
+     "opciones": [
+      "Tamaño",
+      "Leche",
+      "Llevar"
+     ]
+    },
+    {
+     "nombre": "Latte macchiato",
+     "descripcion": "Lágrima en jarrito",
+     "precio": 4500,
+     "imagen": "",
+     "opciones": [
+      "Leche"
+     ]
+    },
+    {
+     "nombre": "Latte",
+     "descripcion": "Lágrima en tazón",
+     "precio": 5500,
+     "imagen": "",
+     "opciones": [
+      "Leche",
+      "Llevar"
+     ]
+    },
+    {
+     "nombre": "Café frío",
+     "descripcion": "Cualquier café de especialidad puede ser frío",
+     "precio": 5500,
+     "imagen": "",
+     "opciones": [
+      "Leche"
+     ]
+    }
+   ]
+  },
+  {
+   "nombre": "Café saborizado",
+   "productos": [
+    {
+     "nombre": "Nutelatte",
+     "descripcion": "Syrup avellanas + nutella + espresso + leche espumada.",
+     "precio": 6000,
+     "imagen": "",
+     "opciones": [
+      "Leche"
+     ]
+    },
+    {
+     "nombre": "Caramel macchiato",
+     "descripcion": "Syrup vainilla + syrup caramelo + espresso + leche espumada.",
+     "precio": 6000,
+     "imagen": "",
+     "opciones": [
+      "Leche"
+     ]
+    },
+    {
+     "nombre": "Caramel latte",
+     "descripcion": "Syrup caramelo + espresso + leche espumada.",
+     "precio": 6000,
+     "imagen": "",
+     "opciones": [
+      "Leche"
+     ]
+    },
+    {
+     "nombre": "Vainilla latte",
+     "descripcion": "Syrup vainilla + espresso + leche espumada.",
+     "precio": 6000,
+     "imagen": "",
+     "opciones": [
+      "Leche"
+     ]
+    },
+    {
+     "nombre": "Ferrero latte",
+     "descripcion": "Syrup avellana + cacao + espresso + leche espumada.",
+     "precio": 6000,
+     "imagen": "",
+     "opciones": [
+      "Leche"
+     ]
+    },
+    {
+     "nombre": "Kinder latte",
+     "descripcion": "Syrup chocolate blanco + cacao + espresso + leche espumada.",
+     "precio": 6000,
+     "imagen": "",
+     "opciones": [
+      "Leche"
+     ]
+    }
+   ]
+  },
+  {
+   "nombre": "Café filtrado",
+   "productos": [
+    {
+     "nombre": "Café filtrado en Chemex - Una taza",
+     "descripcion": "",
+     "precio": 8000,
+     "imagen": "productos/cafe-filtrado-en-chemex-una-taza.webp",
+     "opciones": []
+    },
+    {
+     "nombre": "Café filtrado en Chemex - Dos tazas",
+     "descripcion": "",
+     "precio": 12000,
+     "imagen": "",
+     "opciones": []
+    }
+   ]
+  },
+  {
+   "nombre": "Infusiones",
+   "productos": [
+    {
+     "nombre": "Submarino",
+     "descripcion": "",
+     "precio": 5000,
+     "imagen": "",
+     "opciones": []
+    },
+    {
+     "nombre": "Té en hebras",
+     "descripcion": "Consultar variedad",
+     "precio": 4000,
+     "imagen": "productos/te-en-hebras.webp",
+     "opciones": []
+    }
+   ]
+  },
+  {
+   "nombre": "Bebidas",
+   "productos": [
+    {
+     "nombre": "Cerveza",
+     "descripcion": "",
+     "precio": 6000,
+     "imagen": "",
+     "opciones": []
+    },
+    {
+     "nombre": "Trago",
+     "descripcion": "",
+     "precio": 10000,
+     "imagen": "",
+     "opciones": []
+    },
+    {
+     "nombre": "Jugo \"Estancia Los naranjos\"",
+     "descripcion": "",
+     "precio": 4200,
+     "imagen": "",
+     "opciones": []
+    },
+    {
+     "nombre": "Licuado",
+     "descripcion": "Consultar variedad / Al agua ó con leche",
+     "precio": 4600,
+     "imagen": "productos/licuado.webp",
+     "opciones": []
+    },
+    {
+     "nombre": "Exprimido de naranja",
+     "descripcion": "",
+     "precio": 5000,
+     "imagen": "productos/exprimido-de-naranja.webp",
+     "opciones": []
+    },
+    {
+     "nombre": "Agua mineral",
+     "descripcion": "",
+     "precio": 2000,
+     "imagen": "",
+     "opciones": []
+    }
+   ]
+  },
+  {
+   "nombre": "Salados",
+   "productos": [
+    {
+     "nombre": "Avocado tostón",
+     "descripcion": "Palta laminada, tomate cherry confitado, huevo revuelto y queso crema sobre tostón integral.",
+     "precio": 11000,
+     "imagen": "productos/avocado-toston.webp",
+     "opciones": []
+    },
+    {
+     "nombre": "Avocado croissant",
+     "descripcion": "Croissant rellena con palta laminada, tomate cherry confitado, huevo revuelto y queso crema.",
+     "precio": 13000,
+     "imagen": "productos/avocado-croissant.webp",
+     "opciones": []
+    },
+    {
+     "nombre": "Tostado",
+     "descripcion": "De jamón y queso / De queso y tomate.",
+     "precio": 8500,
+     "imagen": "productos/tostado.webp",
+     "opciones": []
+    },
+    {
+     "nombre": "Chipa sandich jyq",
+     "descripcion": "Pan de chipa relleno con jamón y queso",
+     "precio": 10000,
+     "imagen": "productos/chipa-sandich-jyq.webp",
+     "opciones": []
+    },
+    {
+     "nombre": "Chipá sandwich palta",
+     "descripcion": "Pan de chipa relleno con queso, tomate cherry y palta",
+     "precio": 10000,
+     "imagen": "productos/chipa-sandwich-palta.webp",
+     "opciones": []
+    },
+    {
+     "nombre": "Omelette",
+     "descripcion": "Con jamón y queso.",
+     "precio": 8000,
+     "imagen": "",
+     "opciones": []
+    },
+    {
+     "nombre": "Tostadas",
+     "descripcion": "Con queso crema y mermelada / pan de molde blanco o integral.",
+     "precio": 5000,
+     "imagen": "",
+     "opciones": []
+    },
+    {
+     "nombre": "Pizza cebolla",
+     "descripcion": "",
+     "precio": 10000,
+     "imagen": "",
+     "opciones": []
+    },
+    {
+     "nombre": "Pizza jamon y morrones",
+     "descripcion": "",
+     "precio": 10000,
+     "imagen": "",
+     "opciones": []
+    },
+    {
+     "nombre": "Pizza muzzarella",
+     "descripcion": "Pizza individual de 4 porciones grandes",
+     "precio": 10000,
+     "imagen": "productos/pizza-muzzarella.webp",
+     "opciones": []
+    }
+   ]
+  },
+  {
+   "nombre": "Laminados y pastelería",
+   "productos": [
+    {
+     "nombre": "Croissant",
+     "descripcion": "",
+     "precio": 4500,
+     "imagen": "productos/croissant.webp",
+     "opciones": []
+    },
+    {
+     "nombre": "Croissant con jamón y queso",
+     "descripcion": "",
+     "precio": 6000,
+     "imagen": "productos/croissant-con-jamon-y-queso.webp",
+     "opciones": []
+    },
+    {
+     "nombre": "Croissant rellena dulce",
+     "descripcion": "",
+     "precio": 6500,
+     "imagen": "",
+     "opciones": []
+    },
+    {
+     "nombre": "Budin limón y amapolas",
+     "descripcion": "",
+     "precio": 6500,
+     "imagen": "productos/budin-limon-y-amapolas.webp",
+     "opciones": []
+    },
+    {
+     "nombre": "Budín banana y nuez",
+     "descripcion": "",
+     "precio": 6500,
+     "imagen": "productos/budin-banana-y-nuez.webp",
+     "opciones": []
+    },
+    {
+     "nombre": "Roll de canela",
+     "descripcion": "",
+     "precio": 6000,
+     "imagen": "productos/roll-de-canela.webp",
+     "opciones": []
+    },
+    {
+     "nombre": "Roll de frutos rojos",
+     "descripcion": "",
+     "precio": 6000,
+     "imagen": "productos/roll-de-frutos-rojos.webp",
+     "opciones": []
+    },
+    {
+     "nombre": "Box mini cookies",
+     "descripcion": "15 mini cookies variadas + dip dulce",
+     "precio": 12000,
+     "imagen": "productos/box-mini-cookies.webp",
+     "opciones": []
+    },
+    {
+     "nombre": "Alfajor de almendras",
+     "descripcion": "",
+     "precio": 3800,
+     "imagen": "productos/alfajor-de-almendras.webp",
+     "opciones": []
+    },
+    {
+     "nombre": "Medialuna de manteca",
+     "descripcion": "",
+     "precio": 1400,
+     "imagen": "productos/medialuna-de-manteca.webp",
+     "opciones": []
+    },
+    {
+     "nombre": "Medialuna de manteca x 6 unidades",
+     "descripcion": "",
+     "precio": 7500,
+     "imagen": "productos/medialuna-de-manteca-x-6-unidades.webp",
+     "opciones": []
+    },
+    {
+     "nombre": "Medialuna de jamón y queso",
+     "descripcion": "",
+     "precio": 3000,
+     "imagen": "",
+     "opciones": []
+    },
+    {
+     "nombre": "Pan de chocolate",
+     "descripcion": "Laminado relleno con chocolate amargo.",
+     "precio": 6500,
+     "imagen": "productos/pan-de-chocolate.webp",
+     "opciones": []
+    }
+   ]
+  },
+  {
+   "nombre": "Cookies",
+   "productos": [
+    {
+     "nombre": "Cookie clásica chips",
+     "descripcion": "",
+     "precio": 4000,
+     "imagen": "productos/cookie-clasica-chips.webp",
+     "opciones": []
+    },
+    {
+     "nombre": "Cookie clasica oreo",
+     "descripcion": "",
+     "precio": 4000,
+     "imagen": "productos/cookie-clasica-oreo.webp",
+     "opciones": []
+    },
+    {
+     "nombre": "Cookie rellena chocolate blanco y almendras",
+     "descripcion": "",
+     "precio": 5000,
+     "imagen": "productos/cookie-rellena-chocolate-blanco-y-almendras.webp",
+     "opciones": []
+    },
+    {
+     "nombre": "Cookie rellena frutos rojos",
+     "descripcion": "",
+     "precio": 5000,
+     "imagen": "productos/cookie-rellena-frutos-rojos.webp",
+     "opciones": []
+    },
+    {
+     "nombre": "Cookie rellena bon o bon",
+     "descripcion": "",
+     "precio": 5000,
+     "imagen": "productos/cookie-rellena-bon-o-bon.webp",
+     "opciones": []
+    },
+    {
+     "nombre": "Cookie rellena nutella",
+     "descripcion": "",
+     "precio": 5000,
+     "imagen": "productos/cookie-rellena-nutella.webp",
+     "opciones": []
+    }
+   ]
+  },
+  {
+   "nombre": "Sin TACC",
+   "productos": [
+    {
+     "nombre": "Alfajor de chocolate Sintaxis",
+     "descripcion": "",
+     "precio": 6500,
+     "imagen": "",
+     "opciones": []
+    },
+    {
+     "nombre": "Lemonie Sintaxis",
+     "descripcion": "",
+     "precio": 5100,
+     "imagen": "",
+     "opciones": []
+    },
+    {
+     "nombre": "Brownie Sintaxis",
+     "descripcion": "",
+     "precio": 8900,
+     "imagen": "",
+     "opciones": []
+    }
+   ]
+  },
+  {
+   "nombre": "Para compartir",
+   "productos": [
+    {
+     "nombre": "Cósmico",
+     "descripcion": "Incluye 2 bebidas a elección + exprimido de naranja. 1 tostado de jamón y queso, 2 medialunas de manteca, 1 cookie clásica o rellena",
+     "precio": 26000,
+     "imagen": "productos/cosmico.webp",
+     "opciones": []
+    },
+    {
+     "nombre": "Estelar",
+     "descripcion": "Incluye 2 bebidas a elección + exprimido de naranja. 1 avocado tostón, 1 chipá sandwich, 1 roll dulce",
+     "precio": 36000,
+     "imagen": "",
+     "opciones": []
+    }
+   ]
+  },
+  {
+   "nombre": "Experiencias",
+   "productos": [
+    {
+     "nombre": "Ceramica Menu",
+     "descripcion": "",
+     "precio": 25000,
+     "imagen": "",
+     "opciones": []
+    }
+   ]
+  },
+  {
+   "nombre": "Extras",
+   "productos": [
+    {
+     "nombre": "Ramo de flores",
+     "descripcion": "",
+     "precio": 16000,
+     "imagen": "",
+     "opciones": []
+    }
+   ]
+  }
+ ]
+}

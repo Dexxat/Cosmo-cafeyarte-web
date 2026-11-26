@@ -1,0 +1,64 @@
+<section class="sec mnu" id="menu">
+  <div class="wrap mw">
+    <div class="mnu-top">
+      <h2>Menú</h2>
+      <button class="pedir" type="button" (click)="cart.abierto.set(true)">
+        <cosmo-icon name="bolsa" /><span>Ver mi pedido</span>
+        <b id="pedN" [hidden]="!cart.cantidad()">{{ cart.cantidad() }}</b>
+      </button>
+    </div>
+    <p class="mnu-lede">Armá tu pedido acá y mandalo directo a nuestro WhatsApp.</p>
+
+    <nav class="chips-cat" #cats aria-label="Categorías del menú">
+      @for (n of nombresCategorias(); track n) {
+        <button type="button" [attr.aria-pressed]="sel() === n" (click)="elegirCategoria(n)">{{ n }}</button>
+      }
+    </nav>
+
+    <div id="carta" aria-live="polite">
+      @if (menu.error()) {
+        <p>No pudimos cargar el menú.</p>
+      }
+      @for (c of visibles(); track c.nombre) {
+        <section class="cat">
+          <h3>{{ c.nombre }}</h3>
+          @if (c.conFoto.length) {
+            <div class="cards">
+              @for (p of c.conFoto; track p.id) {
+                <article class="card">
+                  <div class="ph" appDestello>
+                    <cosmo-icon name="destello" />
+                    <img [src]="p.imagen" [alt]="p.nombre" loading="lazy" (error)="sinFoto($event)">
+                  </div>
+                  <div class="cb">
+                    <b>{{ p.nombre }}</b>
+                    @if (p.descripcion) { <p>{{ p.descripcion }}</p> }
+                    @if (p.opciones.length) { <span class="op">{{ resumen(p) }}</span> }
+                    <div class="cf">
+                      <span class="price">{{ p.precio | precio }}</span>
+                      <button type="button" class="add" [attr.aria-label]="'Agregar ' + p.nombre" (click)="agregar(p)">Agregar</button>
+                    </div>
+                  </div>
+                </article>
+              }
+            </div>
+          }
+          @if (c.sinFoto.length) {
+            <div class="rows">
+              @for (p of c.sinFoto; track p.id) {
+                <div class="row-i">
+                  <div class="item">
+                    {{ p.nombre }} <i></i><span class="price">{{ p.precio | precio }}</span>
+                    <button type="button" class="add" [attr.aria-label]="'Agregar ' + p.nombre" (click)="agregar(p)">Agregar</button>
+                  </div>
+                  @if (p.descripcion) { <p>{{ p.descripcion }}</p> }
+                  @if (p.opciones.length) { <p class="op"><span class="op">{{ resumen(p) }}</span></p> }
+                </div>
+              }
+            </div>
+          }
+        </section>
+      }
+    </div>
+  </div>
+</section>
